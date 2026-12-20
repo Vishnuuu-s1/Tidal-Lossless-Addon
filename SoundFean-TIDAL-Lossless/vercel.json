@@ -1,0 +1,21 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/", "destination": "/player.html" },
+    { "source": "/player", "destination": "/player.html" },
+    { "source": "/health", "destination": "/api?action=health" },
+    { "source": "/a/:path*", "destination": "/api?addonPath=a/:path*" },
+    { "source": "/tidal/:path*", "destination": "/api?addonPath=tidal/:path*" },
+    { "source": "/manifest.json", "destination": "/api?action=manifest" },
+    { "source": "/search", "destination": "/api?action=search" },
+    { "source": "/stream/:id", "destination": "/api?action=stream&id=:id" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "DENY" }
+    ] }
+  ]
+}

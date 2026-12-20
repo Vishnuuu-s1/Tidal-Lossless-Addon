@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>SoundFean · TIDAL</title>
+  <link rel="stylesheet" href="/player.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" d="M3 14v5m6-10v15m7-20v24m7-17v11m6-9v4"/></svg>SoundFean</strong>
+      <span class="source">TIDAL</span>
+      <button id="connect" disabled>Sign in to TIDAL</button>
+    </header>
+    <section class="stage">
+      <div id="art"><svg aria-hidden="true" viewBox="0 0 240 240" id="waves"></svg></div>
+      <div class="details">
+        <span id="label" class="caps">LOSSLESS PLAYER</span>
+        <h1 id="title">Find a track</h1>
+        <p id="artist">Search the TIDAL catalogue below.</p>
+        <div class="controls">
+          <button class="primary" id="play" disabled>Play</button>
+          <select id="quality" aria-label="Requested quality">
+            <option value="HI_RES_LOSSLESS">Prefer Hi-Res FLAC</option>
+            <option value="LOSSLESS">Lossless FLAC</option>
+          </select>
+          <a id="external" hidden target="_blank" rel="noopener noreferrer">Open in TIDAL</a>
+        </div>
+        <p id="status" role="status">Sign in with a playback-enabled TIDAL app to listen here.</p>
+      </div>
+    </section>
+    <section id="catalogue">
+      <h2>Search tracks</h2>
+      <form id="search">
+        <label>Song or artist<input id="query" type="search" placeholder="Search TIDAL" required maxlength="256"></label>
+        <label>Private add-on key<input id="key" type="password" autocomplete="off" placeholder="TIDAL_ACCESS_KEY" required></label>
+        <button id="submit" class="primary">Search</button>
+      </form>
+      <p id="feedback" role="status">The key belongs to your add-on. Never enter your TIDAL password here.</p>
+      <ol id="tracks"></ol>
+    </section>
+    <footer>Full tracks only · Playback depends on your TIDAL app, account and device.</footer>
+  </main>
+</body>
+</html>

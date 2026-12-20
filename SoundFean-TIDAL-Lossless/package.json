@@ -1,0 +1,21 @@
+{
+  "name": "soundfean-tidal-addon",
+  "version": "1.2.0",
+  "private": true,
+  "main": "./api/index.js",
+  "scripts": {
+    "build": "node scripts/prepare-web.js",
+    "prestart": "npm run build",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@tidal-music/auth": "1.7.0",
+    "@tidal-music/event-producer": "2.6.0",
+    "@tidal-music/player": "0.20.1"
+  },
+  "type": "commonjs"
+}
